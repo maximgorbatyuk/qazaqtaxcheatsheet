@@ -15,7 +15,7 @@ function getFormula(p: typeof taxesData.payments[number]): string {
   if (p.id === 'opv') return `${p.rate * 100}% от зарплаты`;
   if (p.id === 'so') return `${p.rate * 100}% от зарплаты`;
   if (p.id === 'osms') return `${p.rate * 100}% от 1.4 * МЗП`;
-  if (p.id === 'opvr') return `${p.rate * 100}% от зарплаты`;
+  if (p.id === 'opvr') return `${(p.rate * 100).toLocaleString('ru-RU')}% от зарплаты`;
   if (p.id === 'ipn') return `${p.rate * 100}% от дохода`;
   return `${p.rate * 100}%`;
 }

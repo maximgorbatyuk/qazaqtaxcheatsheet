@@ -21,6 +21,7 @@ const changelog = [
 ];
 
 import { sections } from '../data/sections';
+import taxesData from '../data/taxes-2026.json';
 ---
 
 <div class="page">
@@ -38,7 +39,7 @@ import { sections } from '../data/sections';
   <section class="callout callout-warning">
     <h2 class="callout-title">Изменения кодекса 2026</h2>
     <ul class="callout-list">
-      <li>Максимальный оборот по упрощенке 2.5 млрд тенге</li>
+      <li>Предельный годовой доход по упрощёнке: 600 000 МРП ({taxesData.maxTurnover.toLocaleString('ru-RU')} тг в {taxesData.year} году)</li>
       <li>Нужно платить 4% от дохода как подоходный налог. Разбивки по двум разным счетам 1.5% + 1.5% больше нет</li>
       <li>Даже если превышен лимит по обороту НДС, то платить его не надо, как и регистрироваться как плательщик НДС. ИП на упрощенке не платят НДС</li>
     </ul>

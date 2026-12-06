@@ -1,8 +1,8 @@
 {
   "year": 2026,
   "mzp": 85000,
-  "mrp": 4307,
-  "maxTurnover": 2500000000,
+  "mrp": 4325,
+  "maxTurnover": 2595000000,
   "defaultRate": 0.04,
   "payments": [
     {
@@ -35,10 +35,10 @@
     {
       "id": "opvr",
       "knp": "089",
-      "rate": 0.015,
+      "rate": 0.035,
       "basis": "salary",
       "frequency": "monthly",
-      "note": "",
+      "note": "Если взносы применимы",
       "min2026": 2975
     },
     {

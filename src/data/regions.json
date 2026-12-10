@@ -1,0 +1,23 @@
+[
+  {
+    "city": "Алматы",
+    "rate": 3,
+    "effectiveFrom": "01.01.2026",
+    "reference": "Решение от 28.11.2025 № 256",
+    "url": "https://old.adilet.zan.kz/rus/docs/G25R000256M"
+  },
+  {
+    "city": "Астана",
+    "rate": 3,
+    "effectiveFrom": "01.01.2026",
+    "reference": "Решение от 28.11.2025 № 349/46-VIII",
+    "url": "https://old.adilet.zan.kz/rus/docs/G25AAZ3494M"
+  },
+  {
+    "city": "Шымкент",
+    "rate": 2,
+    "effectiveFrom": "01.01.2026",
+    "reference": "Решение от 28.11.2025 № 30/271-VIII",
+    "url": "https://old.adilet.zan.kz/rus/docs/G25E030271M"
+  }
+]

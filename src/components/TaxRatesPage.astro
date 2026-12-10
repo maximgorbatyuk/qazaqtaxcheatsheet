@@ -1,21 +1,23 @@
 ---
 import ContentPage from './ContentPage.astro';
-import regions from '../data/regions-2026.json';
+import regions from '../data/regions.json';
 ---
 
 <ContentPage title="Ставка налога по регионам">
   <p class="intro">
-    Ставка подоходного налога (ИПН) для ИП на упрощенке зависит от региона. Ниже приведены известные ставки на 2026 год.
-    По умолчанию ставка составляет 4%, но отдельные регионы могут установить пониженную ставку.
+    Базовая ставка ИПН на упрощёнке — 4%. Маслихат может установить ставку в пределах 2–6% с учётом вида деятельности
+    и места нахождения объекта. Для доходов 2027 года применяются действующие решения по месту деятельности.
+    <a href="https://old.adilet.zan.kz/rus/docs/K2500000214#z11961" class="link">Статья 726 НК</a>.
   </p>
 
   <div class="table-scroll">
     <table class="data-table" aria-label="Ставки налога по регионам">
       <thead>
         <tr>
-          <th>Город</th>
-          <th>Ставка</th>
-          <th>Референс</th>
+          <th scope="col">Город</th>
+          <th scope="col">Ставка</th>
+          <th scope="col">Действует с</th>
+          <th scope="col">Решение маслихата</th>
         </tr>
       </thead>
       <tbody>
@@ -23,7 +25,8 @@ import regions from '../data/regions-2026.json';
           <tr>
             <td>{r.city}</td>
             <td class="cell-mono">{r.rate}%</td>
-            <td class="cell-ref">{r.reference}</td>
+            <td class="cell-mono">{r.effectiveFrom}</td>
+            <td class="cell-ref"><a href={r.url} class="link">{r.reference}</a></td>
           </tr>
         ))}
       </tbody>
@@ -31,8 +34,11 @@ import regions from '../data/regions-2026.json';
   </div>
 
   <p class="note">
-    Проверяйте свой город по ссылке:
-    <a href="https://tsnik.kz/news/polnyy-spisok-regionov-so-snizhennoy-stavkoy-kpn-i-ipn-po-uproshchenke-na-2026-god/" target="_blank" rel="noopener noreferrer" class="link">Полный список регионов со сниженной ставкой КПН и ИПН по упрощенке на 2026 год</a>.
+    По состоянию на 10 декабря 2026 года эти три решения действуют без указанной даты окончания.
+    Для других городов и районов проверьте опубликованные решения своего маслихата.
+  </p>
+  <p class="note">
+    <a href="https://tsnik.kz/news/polnyy-spisok-regionov-so-snizhennoy-stavkoy-kpn-i-ipn-po-uproshchenke-na-2026-god/" target="_blank" rel="noopener noreferrer" class="link">Справочный список пониженных ставок за 2026 год</a>.
   </p>
 </ContentPage>
 

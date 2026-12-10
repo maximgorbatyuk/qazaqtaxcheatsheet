@@ -14,8 +14,7 @@ import Callout from './Callout.astro';
           <li><a href="https://mybuh.kz/useful/calc_ip_uproshenka/" target="_blank" rel="noopener noreferrer" class="link">mybuh.kz</a> — Калькулятор налогов ИП на упрощенке</li>
           <li><a href="https://egov.kz/cms/ru/services/epay21_09_nal" target="_blank" rel="noopener noreferrer" class="link">egov.kz</a> — Оплата налогов и долгов</li>
           <li><a href="https://egov.kz/cms/ru/services/e_078" target="_blank" rel="noopener noreferrer" class="link">egov.kz</a> — Проверка задолженности по налогам по ИИН</li>
-          <li><a href="https://cabinet.kgd.gov.kz" target="_blank" rel="noopener noreferrer" class="link">cabinet.kgd.gov.kz</a> — Кабинет налогоплательщика</li>
-          <li><a href="https://cabinet.salyk.kz" target="_blank" rel="noopener noreferrer" class="link">cabinet.salyk.kz</a> — Подача формы 910</li>
+          <li><a href="https://knp.kgd.gov.kz" target="_blank" rel="noopener noreferrer" class="link">Кабинет налогоплательщика ИСНА</a> — Подача формы 910.00</li>
           <li><a href="https://kgd.gov.kz/ru/services/ndspayer_search" target="_blank" rel="noopener noreferrer" class="link">kgd.gov.kz</a> — Проверить плательщика НДС</li>
           <li><a href="https://uchet.kz" target="_blank" rel="noopener noreferrer" class="link">uchet.kz</a> — Курсы валют НБ РК</li>
           <li><a href="https://esf.gov.kz" target="_blank" rel="noopener noreferrer" class="link">esf.gov.kz</a> — Портал электронных счетов-фактур</li>
@@ -27,37 +26,19 @@ import Callout from './Callout.astro';
     <details class="faq-item">
       <summary class="faq-question">Как подать форму 910?</summary>
       <div class="faq-answer">
-        <p>Форма 910 заполняется раз в полгода в июле и январе. Это и есть декларация о доходах.</p>
-        <p>Форму можно заполнить:</p>
-        <ul class="links-list">
-          <li>Бесплатно на сайте <a href="https://cabinet.salyk.kz/knp/main/index" target="_blank" rel="noopener noreferrer" class="link">cabinet.salyk.kz</a></li>
-          <li>Платно на <a href="https://mybuh.kz" target="_blank" rel="noopener noreferrer" class="link">mybuh.kz</a>. Сервис упрощает заполнение, сводя подачу формы до 3-4 полей</li>
-          <li>В приложениях Onlinebank, Kaspi Pay</li>
-        </ul>
-        <p>Порядок заполнения через cabinet.salyk.kz:</p>
-        <ol class="steps-list">
-          <li>Авторизуйтесь через ЭЦП на сайте cabinet.salyk.kz</li>
-          <li>Выберите раздел «Формы налоговой отчетности»</li>
-          <li>Найдите форму 910.00 — «Упрощенная декларация для субъектов малого бизнеса»</li>
-          <li>Укажите период (полугодие) и заполните сумму дохода за полугодие</li>
-          <li>Укажите зарплату директора (себе)</li>
-          <li>Проверьте и отправьте. Подтвердите ЭЦП.</li>
-        </ol>
-        <p>После подачи формы 910 в кабинете налогоплательщика появится начисление по ИПН, которое необходимо оплатить.</p>
+        <p>Подайте форму 910.00 за полугодие в <a href="https://knp.kgd.gov.kz" class="link">Кабинете налогоплательщика ИСНА</a>.
+        Даты сдачи и оплаты есть в <a href="/form-910/#sroki" class="link">календаре 910.00</a>. На той же странице приведены
+        <a href="/form-910/#dohod" class="link">правила признания дохода</a> и пример заполнения за 2026 год.</p>
       </div>
     </details>
 
     <details class="faq-item">
       <summary class="faq-question">Ошибся с суммой дохода в форме 910?</summary>
       <div class="faq-answer">
-        <p>Don't panic! Есть способ исправить ситуацию. Нужно подать «дополнительную» декларацию за тот же период,
-        указав такие цифры, чтобы в сумме с предыдущими поданными выходила нужная сумма:</p>
-        <ul class="links-list">
-          <li>Если задекларировали <strong>меньше</strong>, чем заработали — в дополнительной декларации указываем цифры со знаком + (без знака по дефолту)</li>
-          <li>Если задекларировали <strong>больше</strong>, чем нужно — подаем форму 910 с отрицательными цифрами</li>
-        </ul>
-        <p>Форма 910 на сайте cabinet.salyk.kz гибкая и позволит внести любые цифры. Даже если поле было посчитано
-        автоматически при вводе предыдущих, его все равно можно отредактировать.</p>
+        <p>Подайте дополнительную форму 910.00 за тот же период. Укажите разницу между фактической суммой и ранее
+        задекларированной. Если ИСНА сформировала автоматическую нулевую декларацию, а за период есть показатели,
+        внесите их в дополнительную форму.
+        <a href="https://old.adilet.zan.kz/rus/docs/K2500000214#z1878" class="link">Статьи 115–116 НК</a>.</p>
       </div>
     </details>
 
@@ -80,8 +61,10 @@ import Callout from './Callout.astro';
     <details class="faq-item">
       <summary class="faq-question">Нет дохода за месяц — надо ли платить налоги?</summary>
       <div class="faq-answer">
-        <p>Налог на доход платится раз в полгода, а вот ежемесячные платежи, кроме ОСМС, за месяц без дохода
-        можно не платить. По закону, если ИП не получает доходов, то он должен платить только ОСМС.</p>
+        <p>ИПН рассчитывают за полугодие. За месяц без дохода ОПВ, СО и ОПВР за себя можно не перечислять.
+        Действующий ИП платит взносы на ОСМС и за месяцы без дохода, если у него нет освобождения.
+        <a href="https://kst.kgd.gov.kz/ru/qa/category/11/Modernization%203.0?page=1" class="link">Разъяснение ДГД</a> ·
+        <a href="/taxes/" class="link">Суммы и сроки ежемесячных платежей</a>.</p>
       </div>
     </details>
 
@@ -104,15 +87,12 @@ import Callout from './Callout.astro';
     <details class="faq-item">
       <summary class="faq-question">ЭСФ (Электронные счета-фактуры)</summary>
       <div class="faq-answer">
-        <p>С января 2022 года ввели в обязательный порядок выписку ЭСФ, если сумма сделки превышает
-        <strong>1000 МРП</strong> (чуть больше 3 млн тенге).</p>
-        <p>Насколько следует из закона, ЭСФ нужна заказчику ваших услуг, чтобы списать их как расход и не платить
-        с них налог, поэтому в выписке ЭСФ заинтересован прежде всего он. Если ваш заказчик — контрагент — вне
-        Казахстана, то и наши ЭСФ ему не нужны. Однако закон гласит, что именно услугодатель обязан выписывать ЭСФ.</p>
+        <p>ИП на упрощёнке выписывают счета-фактуры по статье 208 НК. В пункте 2 перечислены исключения для отдельных
+        операций. Для услуг иностранному заказчику КГД разъясняет, что ИП на упрощёнке выписывает ЭСФ без выделения НДС,
+        если ИП не состоит на учёте по НДС.
+        <a href="https://www.gov.kz/org/kgd-sko/press/news/details/1335859?lang=ru" class="link">Разъяснение КГД об услугах нерезидентам</a>.</p>
         <p>Портал для выписывания ЭСФ — <a href="https://esf.gov.kz" target="_blank" rel="noopener noreferrer" class="link">esf.gov.kz</a>
         (<a href="https://pro1c.kz/hotline/komitet-gosudarstvennykh-dokhodov/kak-zapolnit-priznak-proiskhozhdeniya-v-esf-esli-ne-izvesten-nomer-deklaratsii-zayavleniya-o-vvoze-i/" target="_blank" rel="noopener noreferrer" class="link">инструкция по заполнению</a>).</p>
-        <p><strong>UPD на 2024:</strong> если заказчиками выступают зарубежные компании без представительства в РК,
-        то выписывать ЭСФ нет необходимости.</p>
       </div>
     </details>
 
@@ -133,7 +113,7 @@ import Callout from './Callout.astro';
       </div>
     </details>
 
-    <details class="faq-item">
+    <details class="faq-item" id="forma-250-270">
       <summary class="faq-question">Форма 250 / 270</summary>
       <div class="faq-answer">
         <Callout type="info" title="Обновление 2026">
@@ -153,9 +133,10 @@ import Callout from './Callout.astro';
       </p>
         <p>Если вы попадаете под требования подавать эту отчетность, то инструкция ниже для вас. Сам факт наличия ИП не обязывает вас подавать эту отчетность.</p>
 
-        <p><strong>Форма 270</strong> — Декларация о доходах и имуществе. Заменяет форму 250 в последующие годы.
-        После первоначальной подачи формы 250, в дальнейшем подается форма 270.</p>
-        <p>Срок подачи — с 1 января по 31 марта каждого года.</p>
+        <p><strong>Форма 270</strong> — декларация о доходах и имуществе. Основания для её подачи перечислены в
+        <a href="https://old.adilet.zan.kz/rus/docs/K2500000214#z7136" class="link">статье 417 НК</a>.
+        Общий срок — не позднее 15 сентября года, следующего за отчётным.
+        <a href="https://old.adilet.zan.kz/rus/docs/K2500000214#z7187" class="link">Статья 418 НК</a>.</p>
 
         <p><strong>Как сдать форму 270?</strong></p>
         <p>Идем на сайт <a href="https://cabinet.kgd.gov.kz" target="_blank" rel="noopener noreferrer" class="link">cabinet.kgd.gov.kz</a>, далее:</p>

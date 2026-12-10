@@ -1,125 +1,182 @@
 ---
 import ContentPage from './ContentPage.astro';
-import taxesData from '../data/taxes-2026.json';
-import salaryExamples from '../data/salary-examples.json';
+import salaryExample from '../data/salary-examples.json';
+import taxes2026 from '../data/taxes-2026.json';
+import taxes2027 from '../data/taxes-2027.json';
 
-const paymentLabels: Record<string, string> = {
-  opv: 'Пенсионные отчисления (ОПВ)',
-  so: 'Социальные отчисления (СО)',
-  osms: 'ОСМС',
-  opvr: 'ОПВР',
-  ipn: 'Подоходный налог (ИПН)',
-};
+const years = [taxes2026, taxes2027];
+const payments = [
+  { id: 'opv', label: 'Пенсионные взносы (ОПВ)' },
+  { id: 'so', label: 'Социальные отчисления (СО)' },
+  { id: 'osms', label: 'Взносы на ОСМС' },
+  { id: 'opvr', label: 'Пенсионные взносы работодателя (ОПВР)' },
+] as const;
+const payrollThresholdMrp = 24_000;
+const accountingLimitMrp = 135_000;
+const number = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
+const tenge = (amount: number) => `${number.format(amount)} ₸`;
+const percent = (rate: number) => `${number.format(rate * 100)}%`;
 
-function getFormula(p: typeof taxesData.payments[number]): string {
-  if (p.id === 'opv') return `${p.rate * 100}% от зарплаты`;
-  if (p.id === 'so') return `${p.rate * 100}% от зарплаты`;
-  if (p.id === 'osms') return `${p.rate * 100}% от 1.4 * МЗП`;
-  if (p.id === 'opvr') return `${p.rate * 100}% от зарплаты`;
-  if (p.id === 'ipn') return `${p.rate * 100}% от дохода`;
-  return `${p.rate * 100}%`;
-}
+const exampleYears = [2025, 2026, 2027] as const;
 ---
 
 <ContentPage title="Какие налоги оплачивать">
-  <p class="note">
-    МЗП на {taxesData.year} год: <strong>{taxesData.mzp.toLocaleString('ru-RU')} тг</strong>.
-    МРП на {taxesData.year} год: <strong>{taxesData.mrp.toLocaleString('ru-RU')} тг</strong>.
-  </p>
-
   <section class="section">
-    <h2 class="section-heading">Таблица обязательных платежей</h2>
+    <h2 class="section-heading">Показатели и лимиты</h2>
+    <p class="note">Показатели 2027 года действуют с 1 января. Доход за второе полугодие 2026 года рассчитывают по правилам и показателям 2026 года.</p>
     <div class="table-scroll">
-      <table class="data-table" aria-label="Обязательные платежи ИП">
+      <table class="data-table" aria-label="Показатели и лимиты ИП за 2026 и 2027 годы">
         <thead>
           <tr>
-            <th>#</th>
-            <th>Платеж</th>
-            <th>Сумма / Формула</th>
-            <th>{taxesData.year} (мин.)</th>
-            <th>Примечание</th>
+            <th scope="col">Показатель</th>
+            {years.map(({ year }) => <th scope="col">{year}</th>)}
           </tr>
         </thead>
         <tbody>
-          {taxesData.payments.map((p, i) => (
-            <tr>
-              <td class="cell-center">{i + 1}</td>
-              <td>{paymentLabels[p.id] ?? p.id}</td>
-              <td class="cell-mono">{getFormula(p)}</td>
-              <td class="cell-mono">{p.min2026 ? `${p.min2026.toLocaleString('ru-RU')} тг` : '—'}</td>
-              <td class="cell-small">{p.note}</td>
-            </tr>
-          ))}
+          <tr>
+            <td>Месячный расчётный показатель (МРП)</td>
+            {years.map(({ mrp }) => <td class="cell-mono">{tenge(mrp)}</td>)}
+          </tr>
+          <tr>
+            <td>Минимальная зарплата (МЗП)</td>
+            {years.map(({ mzp }) => <td class="cell-mono">{tenge(mzp)}</td>)}
+          </tr>
+          <tr>
+            <td>Годовой лимит дохода на упрощёнке, 600 000 МРП</td>
+            {years.map(({ maxTurnover }) => <td class="cell-mono">{tenge(maxTurnover)}</td>)}
+          </tr>
+          <tr>
+            <td>Порог для учёта расходов по доходам работников, {number.format(payrollThresholdMrp)} МРП</td>
+            {years.map(({ mrp }) => <td class="cell-mono">{tenge(mrp * payrollThresholdMrp)}</td>)}
+          </tr>
+          <tr>
+            <td>Лимит для освобождения от бухучёта, {number.format(accountingLimitMrp)} МРП</td>
+            {years.map(({ mrp }) => <td class="cell-mono">{tenge(mrp * accountingLimitMrp)}</td>)}
+          </tr>
         </tbody>
       </table>
     </div>
-
-    <h3 class="callout-title">Зарплата директора</h3>
-    <p>
-      ИПшник сам устанавливает себе зарплату, от которой считаются ОПВ, СО, ОПВР.
-      Минимальная зарплата — 1 МЗП ({taxesData.mzp.toLocaleString('ru-RU')} тг). Если нет оборотов, ОПВ и СО можно не оплачивать,
-      но ОСМС обязателен всегда.
-    </p>
-
-  </section>
-
-  <section class="section">
-    <h2 class="section-heading">Когда оплачивать?</h2>
-    <h3 class="callout-title">Ежемесячно (до 25 числа следующего месяца)</h3>
-    <ol class="schedule-list">
-      <li>ОПВ (КНП 010)</li>
-      <li>СО (КНП 012)</li>
-      <li>ОСМС (КНП 122)</li>
-      <li>ОПВР (КНП 089)</li>
-    </ol>
-
-    <h3 class="callout-title">Раз в полгода</h3>
-    <ol class="schedule-list">
-      <li>Подоходный налог (ИПН) — 4% от дохода (КНП 911). Оплачивается после подачи формы 910.</li>
-    </ol>
-  </section>
-
-  <section class="section">
-    <h2 class="section-heading">Какой доход декларировать?</h2>
     <p class="prose">
-      Декларируется весь доход, полученный за полугодие, в тенге. Если вы получаете оплату в валюте,
-      то конвертируйте по курсу Национального банка на день получения.
-      Курсы валют можно посмотреть на <a href="https://uchet.kz" target="_blank" rel="noopener noreferrer" class="link">uchet.kz</a>.
+      Для ИП с работниками доход считают нарастающим итогом с января. Базу по ИПН уменьшают на расходы по доходам работников
+      с месяца, в котором доход превысил {number.format(payrollThresholdMrp)} МРП. При доходе ровно на уровне порога уменьшение ещё не применяется.
+      Если порог пройден в сентябре, за второе полугодие учитывают такие расходы за сентябрь–декабрь.
+      <a href="https://old.adilet.zan.kz/rus/docs/K2500000214#z11875" class="link">Статья 724 НК</a>.
+    </p>
+    <p class="prose">
+      ИП на упрощёнке в пределах {number.format(accountingLimitMrp)} МРП за год может не вести бухучёт и финансовую отчётность,
+      если не состоит на учёте по НДС и не является субъектом естественной монополии. Первичные документы нужно оформлять и хранить.
+      <a href="https://old.adilet.zan.kz/rus/docs/Z070000234_#z20" class="link">Статья 2 закона о бухучёте</a>.
+    </p>
+    <p class="prose">
+      <a href="https://old.adilet.zan.kz/rus/docs/Z2500000239" class="link">Бюджет на 2026 год</a> ·
+      <a href="https://old.adilet.zan.kz/rus/docs/Z2600000014#z34" class="link">Бюджет на 2027 год</a>
     </p>
   </section>
 
   <section class="section">
-    <h2 class="section-heading">Пример расчета при зарплате 600 000 тг</h2>
+    <h2 class="section-heading">Ежемесячные платежи ИП за себя</h2>
+    <p class="note">
+      ОПВ, СО и ОПВР считают от заявленного дохода для расчёта взносов с учётом установленных пределов.
+      Взносы на ОСМС считают по формуле 5% × 1,4 МЗП. В примере база для ОПВ, СО и ОПВР равна одной МЗП, применяются все четыре платежа.
+      Для ОПВР и ОСМС предусмотрены освобождения.
+    </p>
     <div class="table-scroll">
-      <table class="data-table" aria-label="Пример расчёта при зарплате 600 000 тг">
+      <table class="data-table" aria-label="Ставки и суммы ежемесячных платежей ИП за себя">
         <thead>
           <tr>
-            <th>#</th>
-            <th>Платеж</th>
-            <th>2025</th>
-            <th>2026</th>
+            <th scope="col">Платёж</th>
+            <th scope="col">КНП</th>
+            {years.map(({ year }) => <th scope="col">{year}</th>)}
           </tr>
         </thead>
         <tbody>
-          {salaryExamples.map((row, i) => (
+          {payments.map(({ id, label }) => (
             <tr>
-              <td class="cell-center">{i + 1}</td>
-              <td>{row.label}</td>
-              <td class="cell-mono">{row.amount2025.toLocaleString('ru-RU')} тг</td>
-              <td class="cell-mono">{row.amount2026.toLocaleString('ru-RU')} тг</td>
+              <td>{label}</td>
+              <td class="cell-mono">{taxes2027.payments[id].knp}</td>
+              {years.map(({ payments }) => (
+                <td class="cell-mono">{percent(payments[id].rate)} · {tenge(payments[id].amountAtOneMzp)}</td>
+              ))}
             </tr>
           ))}
           <tr class="row-total">
-            <td class="cell-center"></td>
-            <td><strong>Итого ежемесячно</strong></td>
-            <td class="cell-mono"><strong>{salaryExamples.reduce((s, r) => s + r.amount2025, 0).toLocaleString('ru-RU')} тг</strong></td>
-            <td class="cell-mono"><strong>{salaryExamples.reduce((s, r) => s + r.amount2026, 0).toLocaleString('ru-RU')} тг</strong></td>
+            <td colspan="2"><strong>Итого за месяц</strong></td>
+            {years.map(({ payments }) => (
+              <td class="cell-mono"><strong>{tenge(Object.values(payments).reduce((sum, payment) => sum + payment.amountAtOneMzp, 0))}</strong></td>
+            ))}
           </tr>
         </tbody>
       </table>
     </div>
+    <p class="prose">
+      Социальные платежи за себя перечисляют не позднее 25-го числа следующего месяца. Для взносов на ОСМС за себя указывают КНП 122.
+      <a href="https://www.gov.kz/org/kgd-ulytau/press/news/details/1335360?lang=ru" class="link">Пояснение КГД о сроках и ставках</a> ·
+      <a href="https://www.enpf.kz/ru/services/pension/ups/330/281181/" class="link">Пояснение ЕНПФ об ОПВР</a>
+    </p>
+    <p class="prose">
+      Для ИП, которые выбрали единый платёж с зарплаты работников, его ставка с января 2027 года повышается с
+      {percent(taxes2026.unifiedPaymentRate)} до {percent(taxes2027.unifiedPaymentRate)}.
+      <a href="https://old.adilet.zan.kz/rus/docs/K2500000214#z12998" class="link">Статья 822 НК</a>.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2 class="section-heading">ИПН за полугодие</h2>
+    <p class="prose">
+      ИПН платят с облагаемого дохода за полугодие до вычета обычных расходов бизнеса. Базовая ставка — {percent(taxes2027.defaultRate)}. Проверьте
+      <a href="/tax-rates/" class="link">ставку по месту деятельности</a>. КНП для уплаты ИПН — 911.
+      Срок уплаты — 25-е число второго месяца после полугодия. Точные даты есть в
+      <a href="/form-910/#sroki" class="link">календаре 910.00</a>.
+    </p>
+    <p class="prose">
+      Доход учитывают по методу начисления. Если ИП освобождён от бухучёта, доход за услуги относится к периоду, в котором
+      подписан акт или иной документ о выполнении работ. Например, акт подписан в декабре 2026 года, деньги пришли в январе
+      2027 года. Доход включают в форму за второе полугодие 2026 года.
+      <a href="https://old.adilet.zan.kz/rus/docs/K2500000214#z11924" class="link">Статья 725 НК</a>.
+    </p>
+    <p class="prose">
+      Для такого ИП при пересчёте валютной суммы в тенге применяется официальный курс на дату совершения операции.
+      <a href="https://old.adilet.zan.kz/rus/docs/K2500000214#z3857" class="link">Статья 220 НК</a> ·
+      <a href="https://nationalbank.kz/ru/exchangerates/ezhednevnye-oficialnye-rynochnye-kursy-valyut" class="link">Курсы Нацбанка</a>
+    </p>
+  </section>
+
+  <section class="section" id="example-600000">
+    <h2 class="section-heading">Взносы за себя при базе {tenge(salaryExample.monthlyBase)}</h2>
     <p class="note">
-      Пример для зарплаты 600 000 тг. ИПН считается отдельно по итогам полугодия от дохода.
+      ИП выбрал {tenge(salaryExample.monthlyBase)} в месяц как заявленную базу для расчёта взносов за себя.
+      В примере применяются все четыре платежа. ИПН за полугодие рассчитывается отдельно по доходу от деятельности.
+    </p>
+    <div class="table-scroll">
+      <table class="data-table" aria-label="Пример ежемесячных взносов при базе 600 000 ₸">
+        <thead>
+          <tr>
+            <th scope="col">Платёж</th>
+            <th scope="col">КНП</th>
+            {exampleYears.map((year) => <th scope="col">{year}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {payments.map(({ id, label }) => (
+            <tr>
+              <td>{label}</td>
+              <td class="cell-mono">{taxes2027.payments[id].knp}</td>
+              {exampleYears.map((year) => <td class="cell-mono">{tenge(salaryExample.amounts[id][year])}</td>)}
+            </tr>
+          ))}
+          <tr class="row-total">
+            <td colspan="2"><strong>Итого за месяц</strong></td>
+            {exampleYears.map((year) => (
+              <td class="cell-mono"><strong>{tenge(Object.values(salaryExample.amounts).reduce((sum, amounts) => sum + amounts[year], 0))}</strong></td>
+            ))}
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="prose">
+      СО посчитаны по разъяснению ГФСС. После вычета ОПВ в размере 60 000 ₸ база для СО составляет 540 000 ₸.
+      Это меньше предела в семь МЗП во всех трёх годах. Взносы на ОСМС по-прежнему рассчитываются по формуле 5% × 1,4 МЗП.
+      <a href="https://prg.kz/document/?doc_id=34588311" class="link">Разъяснение ГФСС о расчёте СО за себя</a>.
     </p>
   </section>
 </ContentPage>
@@ -133,29 +190,12 @@ function getFormula(p: typeof taxesData.payments[number]): string {
     margin-bottom: var(--space-7);
   }
 
-  .cell-small {
-    white-space: normal;
-    max-width: 18rem;
-    font-size: 0.875rem;
-    color: var(--fg-secondary);
-  }
-
   .row-total {
     background: var(--bg-tertiary);
   }
 
   .row-total td {
     border-bottom: none;
-  }
-
-  .schedule-list {
-    padding-left: var(--space-5);
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    font-size: 1rem;
-    color: var(--fg-secondary);
-    line-height: var(--line-height-body);
   }
 
 </style>

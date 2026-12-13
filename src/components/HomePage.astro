@@ -2,10 +2,12 @@
 import salaryExample from '../data/salary-examples.json';
 import { sections } from '../data/sections';
 import taxes2027 from '../data/taxes-2027.json';
+import { withBase } from '../utils/url';
 
 const monthlyPayments = Object.values(taxes2027.payments).reduce((sum, payment) => sum + payment.amountAtOneMzp, 0);
 const number = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 1 });
 const changelog = [
+  { date: '2026-12-12', text: 'Добавлена пошаговая инструкция «Как составить и отправить ЭСФ». Обновлён список сервисов в разделе «Полезные материалы». Главная страница стала компактнее. На страницу банков добавлены инструкции по зачислению валюты и переводам в BCC. Спасибо Антону за инструкцию по ЭСФ, дополнения по банкам и обновление полезных материалов.' },
   { date: '2026-12-10', text: 'Обновлены лимиты, взносы и сроки сдачи формы 910.00 на 2027 год' },
   { date: '2026-07-07', text: 'Добавлена пошаговая инструкция по заполнению формы 910 (упрощённой декларации) в 2026 году' },
   { date: '2026-06-19', text: 'Добавлена инструкция для фрилансеров по легализации дохода от Upwork' },
@@ -31,8 +33,7 @@ const changelog = [
 <div class="page">
   <main class="hero">
     <h1 class="title">
-      Шпаргалка по ИП
-      <span class="title-accent">на УСН в Казахстане</span>
+      Шпаргалка по ИП <span class="title-accent">на УСН в Казахстане</span>
     </h1>
 
     <p class="description">Вопросы, ссылки, хаки, подсказки для ведения ИП на упрощенке. Целевая аудитория — разработчики на удаленке, но советы могут быть полезны любому, кто работает на валютном контракте.</p>
@@ -47,18 +48,18 @@ const changelog = [
       <li>Годовой лимит дохода на упрощёнке — 600 000 МРП, или <strong>{number.format(taxes2027.maxTurnover)} ₸</strong>.</li>
       <li>Пример ежемесячных взносов за себя при базе в одну МЗП и всех четырёх платежах — <strong>{number.format(monthlyPayments)} ₸</strong>. Ставка ОПВР — {number.format(taxes2027.payments.opvr.rate * 100)}%.</li>
     </ul>
-    <p class="prose"><a href="/taxes/" class="link">Платежи за 2026 и 2027 годы</a> ·
-      <a href="/form-910/#sroki" class="link">Сроки сдачи 910.00 и уплаты ИПН</a>.</p>
+    <p class="prose"><a href={withBase('/taxes/')} class="link">Платежи за 2026 и 2027 годы</a> ·
+      <a href={withBase('/form-910/#sroki')} class="link">Сроки сдачи 910.00 и уплаты ИПН</a>.</p>
   </section>
 
   <section class="tutorial">
     <h2 class="section-title">Туториал</h2>
     <p class="prose">Вести ИП на упрощенке несложно, от пользователя не потребуется много действий. В отличие от наемных работников, ИПшники обязаны сами рассчитывать и уплачивать налоги вовремя.</p>
     <p class="prose">ИП на упрощёнке платит ИПН с облагаемого дохода за полугодие. Базовая ставка — {number.format(taxes2027.defaultRate * 100)}%.
-      Для расчёта проверьте <a href="/tax-rates/" class="link">ставку по месту деятельности</a>. Упрощённая декларация освобождает от регистрации плательщиком НДС. НДС при импорте товаров уплачивается по правилам импорта.
+      Для расчёта проверьте <a href={withBase('/tax-rates/')} class="link">ставку по месту деятельности</a>. Упрощённая декларация освобождает от регистрации плательщиком НДС. НДС при импорте товаров уплачивается по правилам импорта.
       <a href="https://old.adilet.zan.kz/rus/docs/K2500000214#z11850" class="link">Глава 78 НК</a>.</p>
     <p class="prose">Для ОПВ, СО и ОПВР ИП определяет заявленный доход для расчёта взносов в пределах, установленных законом.
-      Взносы на ОСМС за себя рассчитываются от 1,4 МЗП. <a href="/taxes/" class="link">Формулы и суммы</a>.</p>
+      Взносы на ОСМС за себя рассчитываются от 1,4 МЗП. <a href={withBase('/taxes/')} class="link">Формулы и суммы</a>.</p>
   </section>
 
   <section class="actions">
@@ -73,15 +74,15 @@ const changelog = [
     <p class="prose">После окончания полугодия.</p>
     <ul class="action-list">
       <li>Задекларировать доход по форме 910.00.</li>
-      <li>Уплатить ИПН в срок по <a href="/form-910/#sroki" class="link">календарю</a>.</li>
+      <li>Уплатить ИПН в срок по <a href={withBase('/form-910/#sroki')} class="link">календарю</a>.</li>
     </ul>
-    <p class="prose"><a href="/faq/#forma-250-270" class="link">Формы 250 и 270</a> подают отдельно при наличии оснований.</p>
+    <p class="prose"><a href={withBase('/faq/#forma-250-270')} class="link">Формы 250 и 270</a> подают отдельно при наличии оснований.</p>
   </section>
 
   <section class="bank-apps">
     <p class="prose">
       ИПН можно оплатить в банковском приложении. На странице налогов есть
-      <a href="/taxes/#example-600000" class="link">пример расчёта при заявленной базе для взносов {number.format(salaryExample.monthlyBase)} ₸ в месяц</a>.
+      <a href={withBase('/taxes/#example-600000')} class="link">пример расчёта при заявленной базе для взносов {number.format(salaryExample.monthlyBase)} ₸ в месяц</a>.
     </p>
   </section>
 
@@ -89,9 +90,11 @@ const changelog = [
     <h2 class="section-title">Разделы</h2>
     <div class="grid">
       {sections.map((s) => (
-        <a href={s.path} class="section-card">
-          <span class="card-icon">{s.icon}</span>
-          <span class="card-title">{s.title}</span>
+        <a href={withBase(s.path)} class="section-card">
+          <span class="card-header">
+            <span class="card-icon">{s.icon}</span>
+            <span class="card-title">{s.title}</span>
+          </span>
           <span class="card-desc">{s.desc}</span>
         </a>
       ))}
@@ -125,28 +128,27 @@ const changelog = [
 
   .hero {
     text-align: center;
-    max-width: 40rem;
+    max-width: 58rem;
   }
 
   .title {
-    font-size: clamp(2.25rem, 1.5rem + 2.5vw, 3rem);
+    font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.125rem);
     font-weight: 700;
     line-height: var(--line-height-heading);
     letter-spacing: -0.02em;
     color: var(--fg-primary);
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-3);
   }
 
   .title-accent {
-    display: block;
     color: var(--accent);
   }
 
   .description {
-    font-size: 1.125rem;
+    font-size: 1rem;
     color: var(--fg-secondary);
     line-height: var(--line-height-body);
-    max-width: 36rem;
+    max-width: 100%;
     margin: 0 auto var(--space-3);
   }
 
@@ -233,8 +235,15 @@ const changelog = [
     background: var(--bg-tertiary);
   }
 
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
   .card-icon {
     font-size: 1.5rem;
+    line-height: 1;
   }
 
   .card-title {

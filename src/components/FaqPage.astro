@@ -2,6 +2,7 @@
 import ContentPage from './ContentPage.astro';
 import ImagePreview from './ImagePreview.astro';
 import Callout from './Callout.astro';
+import { withBase } from '../utils/url';
 ---
 
 <ContentPage title="FAQ и прочие вопросы">
@@ -14,7 +15,7 @@ import Callout from './Callout.astro';
           <li><a href="https://mybuh.kz/useful/calc_ip_uproshenka/" target="_blank" rel="noopener noreferrer" class="link">mybuh.kz</a> — Калькулятор налогов ИП на упрощенке</li>
           <li><a href="https://egov.kz/cms/ru/services/epay21_09_nal" target="_blank" rel="noopener noreferrer" class="link">egov.kz</a> — Оплата налогов и долгов</li>
           <li><a href="https://egov.kz/cms/ru/services/e_078" target="_blank" rel="noopener noreferrer" class="link">egov.kz</a> — Проверка задолженности по налогам по ИИН</li>
-          <li><a href="https://knp.kgd.gov.kz" target="_blank" rel="noopener noreferrer" class="link">Кабинет налогоплательщика ИСНА</a> — Подача формы 910.00</li>
+          <li><a href="https://knp.kgd.gov.kz/" target="_blank" rel="noopener noreferrer" class="link">Кабинет налогоплательщика ИСНА</a> — Подача форм 910.00 и 270.00, налоговые начисления</li>
           <li><a href="https://kgd.gov.kz/ru/services/ndspayer_search" target="_blank" rel="noopener noreferrer" class="link">kgd.gov.kz</a> — Проверить плательщика НДС</li>
           <li><a href="https://uchet.kz" target="_blank" rel="noopener noreferrer" class="link">uchet.kz</a> — Курсы валют НБ РК</li>
           <li><a href="https://esf.gov.kz" target="_blank" rel="noopener noreferrer" class="link">esf.gov.kz</a> — Портал электронных счетов-фактур</li>
@@ -26,19 +27,28 @@ import Callout from './Callout.astro';
     <details class="faq-item">
       <summary class="faq-question">Как подать форму 910?</summary>
       <div class="faq-answer">
-        <p>Подайте форму 910.00 за полугодие в <a href="https://knp.kgd.gov.kz" class="link">Кабинете налогоплательщика ИСНА</a>.
-        Даты сдачи и оплаты есть в <a href="/form-910/#sroki" class="link">календаре 910.00</a>. На той же странице приведены
-        <a href="/form-910/#dohod" class="link">правила признания дохода</a> и пример заполнения за 2026 год.</p>
+        <p>Подайте форму 910.00 за полугодие в
+        <a href="https://knp.kgd.gov.kz/" target="_blank" rel="noopener noreferrer" class="link">Кабинете налогоплательщика ИСНА</a>.
+        После отправки проверьте, что декларацию приняли. См. <a href="https://www.gov.kz/org/kgd-mangistau/press/news/details/1157269?lang=ru" target="_blank" rel="noopener noreferrer" class="link">сообщение ДГД о форме 910.00 в ИСНА</a>.</p>
+        <p>Даты сдачи и уплаты есть в <a href={withBase('/form-910/#sroki')} class="link">календаре 910.00</a>.
+        На той же странице приведены <a href={withBase('/form-910/#dohod')} class="link">правила признания дохода</a>
+        и пример заполнения через Mybuh.kz за 2026 год.</p>
       </div>
     </details>
 
     <details class="faq-item">
       <summary class="faq-question">Ошибся с суммой дохода в форме 910?</summary>
       <div class="faq-answer">
-        <p>Подайте дополнительную форму 910.00 за тот же период. Укажите разницу между фактической суммой и ранее
-        задекларированной. Если ИСНА сформировала автоматическую нулевую декларацию, а за период есть показатели,
-        внесите их в дополнительную форму.
-        <a href="https://old.adilet.zan.kz/rus/docs/K2500000214#z1878" class="link">Статьи 115–116 НК</a>.</p>
+        <p>Подайте дополнительную форму 910.00 за то же полугодие в
+        <a href="https://knp.kgd.gov.kz/" target="_blank" rel="noopener noreferrer" class="link">Кабинете налогоплательщика ИСНА</a>.
+        В строке дохода укажите разницу между правильной и ранее задекларированной суммой.</p>
+        <ul class="links-list">
+          <li>Если доход был занижен, укажите положительную разницу.</li>
+          <li>Если доход был завышен, укажите отрицательную разницу.</li>
+        </ul>
+        <p>Если ИСНА сформировала автоматическую нулевую декларацию, а за период есть показатели,
+        внесите их в дополнительную форму. Проверьте связанные показатели до отправки.
+        См. <a href="https://old.adilet.zan.kz/rus/docs/K2500000214#z1878" class="link">статьи 115–116 НК РК</a>.</p>
       </div>
     </details>
 
@@ -64,7 +74,7 @@ import Callout from './Callout.astro';
         <p>ИПН рассчитывают за полугодие. За месяц без дохода ОПВ, СО и ОПВР за себя можно не перечислять.
         Действующий ИП платит взносы на ОСМС и за месяцы без дохода, если у него нет освобождения.
         <a href="https://kst.kgd.gov.kz/ru/qa/category/11/Modernization%203.0?page=1" class="link">Разъяснение ДГД</a> ·
-        <a href="/taxes/" class="link">Суммы и сроки ежемесячных платежей</a>.</p>
+        <a href={withBase('/taxes/')} class="link">Суммы и сроки ежемесячных платежей</a>.</p>
       </div>
     </details>
 
@@ -87,14 +97,19 @@ import Callout from './Callout.astro';
     <details class="faq-item">
       <summary class="faq-question">ЭСФ (Электронные счета-фактуры)</summary>
       <div class="faq-answer">
-        <p>ИП на упрощёнке выписывают счета-фактуры по статье 208 НК. В пункте 2 перечислены исключения для отдельных
-        операций. При оказании услуг нерезиденту ИП на упрощёнке выписывает ЭСФ, в том числе если у заказчика нет
-        представительства в Казахстане. Если ИП не состоит на учёте по НДС, ЭСФ оформляют без выделения НДС.</p>
-        <p>ЭСФ выписывают с даты оборота и в течение 15 календарных дней после неё. Для услуг дата оборота — день их
-        оказания. При отсутствии акта ориентиром служит дата подписания другого документа, подтверждающего оказание услуг.
-        <a href="https://www.gov.kz/org/kgd-sko/press/news/details/1335859?lang=ru" class="link">Разъяснение ДГД по статьям 208, 460 и 493 НК</a>.</p>
-        <p>Портал для выписывания ЭСФ — <a href="https://esf.gov.kz" target="_blank" rel="noopener noreferrer" class="link">esf.gov.kz</a>
-        (<a href="https://pro1c.kz/hotline/komitet-gosudarstvennykh-dokhodov/kak-zapolnit-priznak-proiskhozhdeniya-v-esf-esli-ne-izvesten-nomer-deklaratsii-zayavleniya-o-vvoze-i/" target="_blank" rel="noopener noreferrer" class="link">инструкция по заполнению</a>).</p>
+        <p><strong>Услуги нерезиденту в 2026 году.</strong> ИП на упрощённой декларации, который
+        не зарегистрирован по НДС, выписывает электронный счёт-фактуру (ЭСФ) без выделения НДС
+        за услуги иностранной компании без регистрации в органах госдоходов Казахстана.
+        Исключения для отдельных операций перечислены в пункте 2 статьи 208 НК РК.</p>
+        <p>ЭСФ выписывают не раньше даты оборота и не позднее 15 календарных дней после неё.
+        Для услуг в этом примере дата оборота — дата подписания акта, а при его отсутствии —
+        другого надлежаще оформленного документа, подтверждающего оказание услуг. Сам счёт-фактура
+        для этого не подходит. Одного зачисления оплаты или выставления счёта на оплату (invoice)
+        недостаточно.</p>
+        <p>Портал: <a href="https://esf.gov.kz" target="_blank" rel="noopener noreferrer" class="link">esf.gov.kz</a>.
+        Основание: <a href="https://www.gov.kz/org/kgd-sko/press/news/details/1335859?lang=ru" target="_blank" rel="noopener noreferrer" class="link">разъяснение ДГД от 24 ноября 2026 года</a>,
+        а также статьи 208, 460 и 493 <a href="https://www.gov.kz/org/kgd-akmola/documents/details/1084149?lang=ru" target="_blank" rel="noopener noreferrer" class="link">Налогового кодекса РК</a>.</p>
+        <p>Пошаговая инструкция по составлению и отправке — в разделе <a href={withBase('/esf/')} class="link">«Как составить и отправить ЭСФ»</a>.</p>
       </div>
     </details>
 
@@ -133,44 +148,37 @@ import Callout from './Callout.astro';
         отвечать да/нет на вопросы. В конце будет таблица, куда заполняем наличные деньги и валюту.
         Насколько понятно из формы, переводить в тенге валюту не нужно.
       </p>
-        <p>Если вы попадаете под требования подавать эту отчетность, то инструкция ниже для вас. Сам факт наличия ИП не обязывает вас подавать эту отчетность.</p>
+        <p><strong>Форма 270.00</strong> — декларация о доходах и имуществе физического лица.
+        Основания для подачи перечислены в <a href="https://old.adilet.zan.kz/rus/docs/K2500000214#z7136" class="link">статье 417 НК РК</a>.
+        Резиденты, на которых распространяется эта обязанность, подают форму не позднее 15 сентября года, следующего за отчётным.
+        См. <a href="https://old.adilet.zan.kz/rus/docs/K2500000214#z7187" class="link">статью 418 НК РК</a> и
+        <a href="https://www.gov.kz/org/kgd-zhetysu/press/article/details/246067?lang=ru" target="_blank" rel="noopener noreferrer" class="link">разъяснение ДГД по области Жетісу</a>.</p>
+        <p>Для подачи войдите в <a href="https://knp.kgd.gov.kz/" target="_blank" rel="noopener noreferrer" class="link">Кабинет налогоплательщика ИСНА</a>
+        и выберите форму 270.00 за отчётный год. См.
+        <a href="https://www.gov.kz/org/kgd/press/news/details/1191110?lang=ru" target="_blank" rel="noopener noreferrer" class="link">сообщение КГД о форме 270.00 в ИСНА</a>.</p>
 
-        <p><strong>Форма 270</strong> — декларация о доходах и имуществе. Основания для её подачи перечислены в
-        <a href="https://old.adilet.zan.kz/rus/docs/K2500000214#z7136" class="link">статье 417 НК</a>.
-        Общий срок — не позднее 15 сентября года, следующего за отчётным.
-        <a href="https://old.adilet.zan.kz/rus/docs/K2500000214#z7187" class="link">Статья 418 НК</a>.</p>
-
-        <p><strong>Как сдать форму 270?</strong></p>
-        <p>Идем на сайт <a href="https://cabinet.kgd.gov.kz" target="_blank" rel="noopener noreferrer" class="link">cabinet.kgd.gov.kz</a>, далее:</p>
-
-        <p>1. Формы налоговой отчетности → Заполнение новой формы</p>
+        <p><strong>Архивные скриншоты старого кабинета</strong></p>
         <ImagePreview
-          src="/images/faq-form270-step1.png"
-          alt="Шаг 1: Формы налоговой отчетности — Заполнение новой формы"
+          src={withBase('/images/faq-form270-step1.png')}
+          alt="Старый кабинет: раздел форм налоговой отчётности"
           width={792}
           height={433}
         />
 
-        <p>2. Ищем форму 270 в списке за год прошлого периода (заполняя в 2025, нужно выбрать год 2024)</p>
         <ImagePreview
-          src="/images/faq-form270-step2.png"
-          alt="Шаг 2: Поиск формы 270 в списке"
+          src={withBase('/images/faq-form270-step2.png')}
+          alt="Старый кабинет: форма 270 в списке"
           width={1024}
           height={726}
         />
 
-        <p>3. Заполняете личные поля (если не заполнены, но должны быть автоматом заполнены)</p>
-
-        <p>4. Выбираете «первоначальная», если до этого заполняли только 250 форму. Вариант «очередная» для тех, кто уже подавал ранее 270 форму</p>
         <ImagePreview
-          src="/images/faq-form270-step4.png"
-          alt="Шаг 4: Выбор типа формы — первоначальная или очередная"
+          src={withBase('/images/faq-form270-step4.png')}
+          alt="Старый кабинет: выбор типа формы 270"
           width={1024}
           height={464}
         />
 
-        <p>5. На странице вопросов про имущество зарубежом отмечаем свои варианты. Если ничего нет — оставляем галочки пустыми. В простонародье такая форма называется «нулевкой».</p>
-        <p>6. Отправляем. Результат принятия в случае нулевки будет мгновенный, и форма в журнале будет обозначена как «не требующая разноски».</p>
       </div>
     </details>
 
@@ -246,7 +254,7 @@ import Callout from './Callout.astro';
         <p>Может случиться так, что перевод заблокируют. Один из способов, который работал для банка RBK —
         написать в поддержку такого рода текст:</p>
         <ImagePreview
-          src="/images/faq-blocked-transfer.png"
+          src={withBase('/images/faq-blocked-transfer.png')}
           alt="Пример текста для поддержки банка при блокировке перевода"
           width={1280}
           height={1039}

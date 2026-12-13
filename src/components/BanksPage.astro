@@ -76,7 +76,10 @@ import { withBase } from '../utils/url';
     </table>
   </div>
 
-  <h3>How to: вывод денег на карту ФЛ</h3>
+  <h3>
+    <span id="how-to-vyvod-deneg-s-halyk-onlinebank-na-kartu-fl" class="legacy-anchor" aria-hidden="true"></span>
+    How to: вывод денег на карту ФЛ
+  </h3>
   <p>Onlinebank.kz → Переводы в валюте → Создать → Внутрибанковский валютный перевод</p>
   <p>Пример заполненной формы:</p>
   <ImagePreview
@@ -185,9 +188,8 @@ import { withBase } from '../utils/url';
   <p>На следующем экране:</p>
   <ol>
     <li>
-      <strong>Номер документа</strong> — автоматически заполнится значением «1», но если такой перевод
-      уже был, будет ошибка. Поле принимает только цифры. Проще выставлять текущую дату,
-      например в формате «20260901»
+      <strong>Номер документа.</strong> Выберите следующий свободный номер. Например, для двух
+      переводов в один день подойдут 101 и 102, если эти номера ещё свободны.
     </li>
     <li><strong>Дата валютирования</strong> — дата перевода</li>
     <li><strong>КНП</strong> — 342</li>
@@ -198,13 +200,22 @@ import { withBase } from '../utils/url';
     вводим код из СМС.
   </p>
 
-  <h2>Alatau City Bank (ex. Jusan)</h2>
+  <h2>
+    <span id="jusan" class="legacy-anchor" aria-hidden="true"></span>
+    Alatau City Bank (ex. Jusan)
+  </h2>
+  <p>Прежнее название — АО «First Heartland Jusan Bank».
+    См. <a href="https://alataucitybank.kz/ru/articles/news/o-gosudarstvennoy-pereregistracii-ao-alatau-city-bank" target="_blank" rel="noopener noreferrer" class="link">сообщение банка о перерегистрации</a>.
+  </p>
 
-  <h3>Реквизиты</h3>
+  <h3>
+    <span id="rekvizity-bankov" class="legacy-anchor" aria-hidden="true"></span>
+    Реквизиты
+  </h3>
   <div class="requisites">
     <p><strong>Клиент:</strong> &lt;your_full_name&gt;</p>
     <p><strong>ИИН:</strong> &lt;your IIN&gt;</p>
-    <p><strong>Банк получатель:</strong> АО "Jusan Bank"</p>
+    <p><strong>Банк-получатель:</strong> АО «Alatau City Bank»</p>
     <p><strong>БИК:</strong> TSESKZKA</p>
     <p><strong>БИН:</strong> 920140000084</p>
     <p><strong>Казахстанский тенге:</strong> KZ16998PB00005081433</p>
@@ -270,6 +281,11 @@ import { withBase } from '../utils/url';
     font-size: 0.8125rem;
     color: var(--fg-tertiary);
     min-height: 1.2em;
+  }
+
+  .legacy-anchor {
+    display: block;
+    scroll-margin-top: calc(var(--nav-height) + var(--space-4));
   }
 
   .requisites {

@@ -2,6 +2,7 @@
 import ContentPage from './ContentPage.astro';
 import ImagePreview from './ImagePreview.astro';
 import Callout from './Callout.astro';
+import { withBase } from '../utils/url';
 ---
 
 <ContentPage title="FAQ и прочие вопросы">
@@ -114,6 +115,7 @@ import Callout from './Callout.astro';
         <p>Портал: <a href="https://esf.gov.kz" target="_blank" rel="noopener noreferrer" class="link">esf.gov.kz</a>.
         Основание: <a href="https://www.gov.kz/org/kgd-sko/press/news/details/1335859?lang=ru" target="_blank" rel="noopener noreferrer" class="link">разъяснение ДГД от 24 ноября 2026 года</a>,
         разделы 3 и 4 (ст. 208, 460 и 493 НК РК).</p>
+        <p>Пошаговая инструкция по составлению и отправке — в разделе <a href={withBase('/esf/')} class="link">«Как составить и отправить ЭСФ»</a>.</p>
       </div>
     </details>
 
@@ -163,7 +165,7 @@ import Callout from './Callout.astro';
 
         <p>1. Формы налоговой отчетности → Заполнение новой формы</p>
         <ImagePreview
-          src="/images/faq-form270-step1.png"
+          src={withBase('/images/faq-form270-step1.png')}
           alt="Шаг 1: Формы налоговой отчетности — Заполнение новой формы"
           width={792}
           height={433}
@@ -171,7 +173,7 @@ import Callout from './Callout.astro';
 
         <p>2. Ищем форму 270 в списке за год прошлого периода (заполняя в 2025, нужно выбрать год 2024)</p>
         <ImagePreview
-          src="/images/faq-form270-step2.png"
+          src={withBase('/images/faq-form270-step2.png')}
           alt="Шаг 2: Поиск формы 270 в списке"
           width={1024}
           height={726}
@@ -181,7 +183,7 @@ import Callout from './Callout.astro';
 
         <p>4. Выбираете «первоначальная», если до этого заполняли только 250 форму. Вариант «очередная» для тех, кто уже подавал ранее 270 форму</p>
         <ImagePreview
-          src="/images/faq-form270-step4.png"
+          src={withBase('/images/faq-form270-step4.png')}
           alt="Шаг 4: Выбор типа формы — первоначальная или очередная"
           width={1024}
           height={464}
@@ -264,7 +266,7 @@ import Callout from './Callout.astro';
         <p>Может случиться так, что перевод заблокируют. Один из способов, который работал для банка RBK —
         написать в поддержку такого рода текст:</p>
         <ImagePreview
-          src="/images/faq-blocked-transfer.png"
+          src={withBase('/images/faq-blocked-transfer.png')}
           alt="Пример текста для поддержки банка при блокировке перевода"
           width={1280}
           height={1039}

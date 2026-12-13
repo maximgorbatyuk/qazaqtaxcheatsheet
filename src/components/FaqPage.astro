@@ -27,13 +27,12 @@ import { withBase } from '../utils/url';
     <details class="faq-item">
       <summary class="faq-question">Как подать форму 910?</summary>
       <div class="faq-answer">
-        <p>Форму 910.00 подают за каждое полугодие. Срок подачи — не позднее 15-го числа
-        второго месяца после окончания полугодия. См. <a href="https://www.gov.kz/org/minfin/documents/details/998922?lang=ru" target="_blank" rel="noopener noreferrer" class="link">налоговый календарь Минфина</a>.</p>
-        <p>Войдите под профилем ИП в <a href="https://knp.kgd.gov.kz/" target="_blank" rel="noopener noreferrer" class="link">Кабинет налогоплательщика ИСНА</a>,
-        выберите форму 910.00 за нужное полугодие и укажите доход, признанный за этот период,
-        в тенге. После отправки проверьте, что декларацию приняли.
-        См. <a href="https://www.gov.kz/org/kgd-mangistau/press/news/details/1157269?lang=ru" target="_blank" rel="noopener noreferrer" class="link">сообщение ДГД о форме 910.00 в ИСНА</a>.</p>
-        <p>Отдельно доступен <a href={withBase('/form-910/')} class="link">пример заполнения формы 910.00 через Mybuh.kz</a>.</p>
+        <p>Подайте форму 910.00 за полугодие в
+        <a href="https://knp.kgd.gov.kz/" target="_blank" rel="noopener noreferrer" class="link">Кабинете налогоплательщика ИСНА</a>.
+        После отправки проверьте, что декларацию приняли. См. <a href="https://www.gov.kz/org/kgd-mangistau/press/news/details/1157269?lang=ru" target="_blank" rel="noopener noreferrer" class="link">сообщение ДГД о форме 910.00 в ИСНА</a>.</p>
+        <p>Даты сдачи и уплаты есть в <a href={withBase('/form-910/#sroki')} class="link">календаре 910.00</a>.
+        На той же странице приведены <a href={withBase('/form-910/#dohod')} class="link">правила признания дохода</a>
+        и пример заполнения через Mybuh.kz за 2026 год.</p>
       </div>
     </details>
 
@@ -47,8 +46,9 @@ import { withBase } from '../utils/url';
           <li>Если доход был занижен, укажите положительную разницу.</li>
           <li>Если доход был завышен, укажите отрицательную разницу.</li>
         </ul>
-        <p>Проверьте связанные показатели до отправки. См. статью 116
-        <a href="https://www.gov.kz/org/kgd-akmola/documents/details/1084149?lang=ru" target="_blank" rel="noopener noreferrer" class="link">Налогового кодекса РК</a>.</p>
+        <p>Если ИСНА сформировала автоматическую нулевую декларацию, а за период есть показатели,
+        внесите их в дополнительную форму. Проверьте связанные показатели до отправки.
+        См. <a href="https://old.adilet.zan.kz/rus/docs/K2500000214#z1878" class="link">статьи 115–116 НК РК</a>.</p>
       </div>
     </details>
 
@@ -71,8 +71,10 @@ import { withBase } from '../utils/url';
     <details class="faq-item">
       <summary class="faq-question">Нет дохода за месяц — надо ли платить налоги?</summary>
       <div class="faq-answer">
-        <p>Налог на доход платится раз в полгода, а вот ежемесячные платежи, кроме ОСМС, за месяц без дохода
-        можно не платить. По закону, если ИП не получает доходов, то он должен платить только ОСМС.</p>
+        <p>ИПН рассчитывают за полугодие. За месяц без дохода ОПВ, СО и ОПВР за себя можно не перечислять.
+        Действующий ИП платит взносы на ОСМС и за месяцы без дохода, если у него нет освобождения.
+        <a href="https://kst.kgd.gov.kz/ru/qa/category/11/Modernization%203.0?page=1" class="link">Разъяснение ДГД</a> ·
+        <a href={withBase('/taxes/')} class="link">Суммы и сроки ежемесячных платежей</a>.</p>
       </div>
     </details>
 
@@ -97,7 +99,8 @@ import { withBase } from '../utils/url';
       <div class="faq-answer">
         <p><strong>Услуги нерезиденту в 2026 году.</strong> ИП на упрощённой декларации, который
         не зарегистрирован по НДС, выписывает электронный счёт-фактуру (ЭСФ) без выделения НДС
-        за услуги иностранной компании без регистрации в органах госдоходов Казахстана.</p>
+        за услуги иностранной компании без регистрации в органах госдоходов Казахстана.
+        Исключения для отдельных операций перечислены в пункте 2 статьи 208 НК РК.</p>
         <p>ЭСФ выписывают не раньше даты оборота и не позднее 15 календарных дней после неё.
         Для услуг в этом примере дата оборота — дата подписания акта, а при его отсутствии —
         другого надлежаще оформленного документа, подтверждающего оказание услуг. Сам счёт-фактура
@@ -127,7 +130,7 @@ import { withBase } from '../utils/url';
       </div>
     </details>
 
-    <details class="faq-item">
+    <details class="faq-item" id="forma-250-270">
       <summary class="faq-question">Форма 250 / 270</summary>
       <div class="faq-answer">
         <Callout type="info" title="Обновление 2026">
@@ -146,9 +149,10 @@ import { withBase } from '../utils/url';
         Насколько понятно из формы, переводить в тенге валюту не нужно.
       </p>
         <p><strong>Форма 270.00</strong> — декларация о доходах и имуществе физического лица.
-        Резиденты, на которых распространяется эта обязанность, подают форму не позднее
-        15 сентября года, следующего за отчётным. Кому нужно подавать декларацию и в какой срок,
-        поясняет <a href="https://www.gov.kz/org/kgd-zhetysu/press/article/details/246067?lang=ru" target="_blank" rel="noopener noreferrer" class="link">ДГД по области Жетісу</a>.</p>
+        Основания для подачи перечислены в <a href="https://old.adilet.zan.kz/rus/docs/K2500000214#z7136" class="link">статье 417 НК РК</a>.
+        Резиденты, на которых распространяется эта обязанность, подают форму не позднее 15 сентября года, следующего за отчётным.
+        См. <a href="https://old.adilet.zan.kz/rus/docs/K2500000214#z7187" class="link">статью 418 НК РК</a> и
+        <a href="https://www.gov.kz/org/kgd-zhetysu/press/article/details/246067?lang=ru" target="_blank" rel="noopener noreferrer" class="link">разъяснение ДГД по области Жетісу</a>.</p>
         <p>Для подачи войдите в <a href="https://knp.kgd.gov.kz/" target="_blank" rel="noopener noreferrer" class="link">Кабинет налогоплательщика ИСНА</a>
         и выберите форму 270.00 за отчётный год. См.
         <a href="https://www.gov.kz/org/kgd/press/news/details/1191110?lang=ru" target="_blank" rel="noopener noreferrer" class="link">сообщение КГД о форме 270.00 в ИСНА</a>.</p>

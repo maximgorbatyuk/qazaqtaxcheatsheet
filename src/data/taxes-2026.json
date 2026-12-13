@@ -4,51 +4,11 @@
   "mrp": 4325,
   "maxTurnover": 2595000000,
   "defaultRate": 0.04,
-  "payments": [
-    {
-      "id": "opv",
-      "knp": "010",
-      "rate": 0.10,
-      "basis": "salary",
-      "frequency": "monthly",
-      "note": "Не менее МЗП. Если нет оборотов — можно не оплачивать",
-      "min2026": 8500
-    },
-    {
-      "id": "so",
-      "knp": "012",
-      "rate": 0.05,
-      "basis": "salary",
-      "frequency": "monthly",
-      "note": "Не менее МЗП. Если нет оборотов — можно не оплачивать",
-      "min2026": 4250
-    },
-    {
-      "id": "osms",
-      "knp": "122",
-      "rate": 0.05,
-      "basis": "1.4 * MZP",
-      "frequency": "monthly",
-      "note": "Оплачивается в обязательном порядке, даже если нет оборота",
-      "min2026": 5950
-    },
-    {
-      "id": "opvr",
-      "knp": "089",
-      "rate": 0.035,
-      "basis": "salary",
-      "frequency": "monthly",
-      "note": "Если взносы применимы",
-      "min2026": 2975
-    },
-    {
-      "id": "ipn",
-      "kbk": "101201",
-      "knp": "911",
-      "rate": 0.04,
-      "basis": "income",
-      "frequency": "semi-annual",
-      "note": "4% от дохода по умолчанию, 3% для Алматы"
-    }
-  ]
+  "unifiedPaymentRate": 0.248,
+  "payments": {
+    "opv": { "knp": "010", "rate": 0.1, "amountAtOneMzp": 8500 },
+    "so": { "knp": "012", "rate": 0.05, "amountAtOneMzp": 4250 },
+    "osms": { "knp": "122", "rate": 0.05, "amountAtOneMzp": 5950 },
+    "opvr": { "knp": "089", "rate": 0.035, "amountAtOneMzp": 2975 }
+  }
 }

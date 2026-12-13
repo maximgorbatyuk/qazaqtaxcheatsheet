@@ -184,7 +184,7 @@ const fullTitle = isHome ? title : `${title} | ${siteName}`;
 			const id = slugify(text);
 			if (!id) return;
 
-			details.id = uniqueId(id, usedIds);
+			details.id ||= uniqueId(id, usedIds);
 
 			const anchor = document.createElement('a');
 			anchor.href = `#${details.id}`;

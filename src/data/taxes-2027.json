@@ -1,0 +1,14 @@
+{
+  "year": 2027,
+  "mzp": 110000,
+  "mrp": 4693,
+  "maxTurnover": 2815800000,
+  "defaultRate": 0.04,
+  "unifiedPaymentRate": 0.258,
+  "payments": {
+    "opv": { "knp": "010", "rate": 0.1, "amountAtOneMzp": 11000 },
+    "so": { "knp": "012", "rate": 0.05, "amountAtOneMzp": 5500 },
+    "osms": { "knp": "122", "rate": 0.05, "amountAtOneMzp": 7700 },
+    "opvr": { "knp": "089", "rate": 0.045, "amountAtOneMzp": 4950 }
+  }
+}
